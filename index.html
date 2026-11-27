@@ -1,48 +1,80 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinuquinha</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Cabeçalho com placar dos dois jogadores e botão de tema -->
+    <header class="topo">
+      <div class="jogador-card ativo" id="card-j1">
+        <span class="nome-jogador">Jogador 1 (Lisas)</span>
+        <div class="bolas-restantes" id="bolas-j1"></div>
+      </div>
+
+      <div class="centro-info">
+        <h1>Sinuquinha</h1>
+        <button id="btn-tema" class="btn-secundario" type="button" aria-label="Alternar tema claro e escuro">
+          Tema
+        </button>
+      </div>
+
+      <div class="jogador-card" id="card-j2">
+        <span class="nome-jogador">Jogador 2 (Listradas)</span>
+        <div class="bolas-restantes" id="bolas-j2"></div>
+      </div>
+    </header>
+
+    <!-- Mensagem educativa e status da jogada -->
+    <section class="painel-feedback" aria-live="polite">
+      <p id="mensagem-status">Vez do Jogador 1! Gire o taco ou arraste na mesa para mirar.</p>
+      <p id="mensagem-fisica" class="texto-fisica">Ângulo: 0° | Força: 50%</p>
+    </section>
+
+    <!-- Mesa de sinuca desenhada via Canvas -->
+    <section class="area-mesa">
+      <canvas id="mesa-canvas" width="800" height="420"></canvas>
+    </section>
+
+    <!-- Controles acessíveis para celular e computador (botões >= 44px) -->
+    <section class="controles">
+      <div class="grupo-controle">
+        <label for="controle-angulo">Ângulo (<span id="valor-angulo">0</span>°):</label>
+        <div class="linha-botoes">
+          <button type="button" class="btn-ajuste" id="btn-ang-menos">-5°</button>
+          <input type="range" id="controle-angulo" min="0" max="359" value="0" />
+          <button type="button" class="btn-ajuste" id="btn-ang-mais">+5°</button>
         </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
+      </div>
 
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
+      <div class="grupo-controle">
+        <label for="controle-forca">Força (<span id="valor-forca">50</span>%):</label>
+        <div class="linha-botoes">
+          <button type="button" class="btn-ajuste" id="btn-forca-menos">-10%</button>
+          <input type="range" id="controle-forca" min="10" max="100" value="50" />
+          <button type="button" class="btn-ajuste" id="btn-forca-mais">+10%</button>
         </div>
+      </div>
 
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
+      <div class="acoes-principais">
+        <button type="button" id="btn-tacada" class="btn-principal">Dar Tacada!</button>
+        <button type="button" id="btn-reiniciar" class="btn-secundario">Nova Partida</button>
+      </div>
+    </section>
 
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+    <!-- Tela de fim de partida (sobreposição) -->
+    <div id="tela-fim" class="modal-fim oculto" role="dialog" aria-modal="true">
+      <div class="modal-conteudo">
+        <h2 id="titulo-fim">Fim de Jogo!</h2>
+        <p id="descricao-fim">Parabéns pela partida!</p>
+        <button type="button" id="btn-jogar-novamente" class="btn-principal">Jogar Novamente</button>
       </div>
     </div>
+  </main>
 
-    <script src="game.js"></script>
-  </body>
+  <script src="game.js"></script>
+</body>
 </html>
